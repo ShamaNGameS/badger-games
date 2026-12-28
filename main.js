@@ -72,3 +72,37 @@
     if(copied){button.textContent='Готово';if(status)status.textContent='Скопирован адрес '+value;setTimeout(()=>button.textContent='Копировать',1800);}else{const sel=getSelection(),range=document.createRange();range.selectNodeContents(button.previousElementSibling);sel.removeAllRanges();sel.addRange(range);if(status)status.textContent='Адрес выделен — скопируй вручную.';}
   }));
 })();
+
+/* ARK minimum-price calculator (illustrative, no external pricing requests). */
+(() => {
+  const form=document.getElementById('price-calc');
+  if(!form)return;
+  const base=document.getElementById('price-base'), unit=document.getElementById('price-unit'), points=document.getElementById('price-points'), result=document.getElementById('price-result');
+  const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+  const validNumber=(el,integer=false)=>{
+    if(!el.value.trim())return null;
+    const value=Number(el.value);
+    return Number.isFinite(value)&&value>=0&&value<=Number.MAX_SAFE_INTEGER&&(!integer||Number.isSafeInteger(value))?value:null;
+  };
+  const display=(message,invalid=false)=>{result.textContent=message;result.dataset.invalid=invalid?'true':'false';};
+  const calculate=()=>{
+    const b=validNumber(base),u=validNumber(unit),p=validNumber(points,true);
+    if(b===null||u===null||p===null){display('Заполни все поля неотрицательными числами. Поинты — целое число.',true);return;}
+    const amount=b+u*p;
+    if(!Number.isFinite(amount)||amount>Number.MAX_SAFE_INTEGER){display('Слишком большое значение для корректного расчёта.',true);return;}
+    // Round upward to hundredths so the displayed minimum is not below the computed price.
+    const cents=amount*100;
+    if(!Number.isFinite(cents)||cents>Number.MAX_SAFE_INTEGER){display('Слишком большое значение для корректного расчёта.',true);return;}
+    const near=Math.round(cents);
+    const rounded=(Math.abs(cents-near)<=Math.abs(cents)*Number.EPSILON*2?near:Math.ceil(cents))/100;
+    display('Минимальная цена: '+fmt.format(rounded)+' Elem');
+  };
+  form.addEventListener('submit',event=>{event.preventDefault();calculate();});
+  form.addEventListener('input',()=>display('Нажми «Рассчитать цену».'));
+  form.parentElement.querySelectorAll('button[data-price-example]').forEach(button=>button.addEventListener('click',()=>{
+    const values=button.dataset.priceExample.split(',');
+    if(values.length!==3)return;
+    [base.value,unit.value,points.value]=values;
+    calculate();
+  }));
+})();
