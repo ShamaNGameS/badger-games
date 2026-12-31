@@ -27,3 +27,47 @@
 
 /* One-lot calculator and standalone price list */
 .market-main [hidden]{display:none!important}.market-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}.market-main .market-table .copy-btn{white-space:nowrap}
+
+
+/* BadgeR GameS: official community mark and individual worlds */
+:root{--accent:#44d9ff;--cyan:var(--accent);--accent-hover:#9cecff;--bg:#0b141e;--panel:#12202c;--panel2:#172b3b;--line:#304b60;--ink:#f2f7fa;--muted:#bcccd8;--header:#0b1621f7;--footer:#080e16;--section:#101d29;--raised:#1b3345;--border-strong:#3f7892;--button-ink:#082532;--detail:#11314a;--navbg:#142a3b;--hero-glow:#1a4565}
+body[data-page="ark"],body[data-page="market"],body[data-page="market-price"]{--accent:#6af5df;--accent-hover:#b4ffed;--bg:#081a1d;--panel:#112b2d;--panel2:#153639;--line:#2f5354;--muted:#bdd3cf;--header:#091a20f7;--footer:#071215;--section:#10282b;--raised:#1e4140;--border-strong:#498b80;--button-ink:#062926;--detail:#14534d;--navbg:#163c39;--hero-glow:#1a574e}
+body[data-page="valheim"]{--accent:#eacd91;--accent-hover:#ffe4ac;--bg:#191510;--panel:#292219;--panel2:#352a20;--line:#604e35;--muted:#d5c6ae;--header:#211a13f7;--footer:#100d0a;--section:#241d16;--raised:#443421;--border-strong:#8e7147;--button-ink:#2c1b09;--detail:#58401d;--navbg:#3d301d;--hero-glow:#594125}
+body[data-page="skyhelm"]{--accent:#a9d8ff;--accent-hover:#dcf1ff;--bg:#111a25;--panel:#1b2b3c;--panel2:#253a50;--line:#3e5873;--muted:#bdcfe1;--header:#142131f7;--footer:#0c131d;--section:#18283a;--raised:#2b4662;--border-strong:#658cb0;--button-ink:#112b44;--detail:#294c72;--navbg:#253e57;--hero-glow:#315b85}
+body[data-page="dayz"]{--accent:#c6d294;--accent-hover:#e3eabe;--bg:#131911;--panel:#222b1e;--panel2:#2c3525;--line:#47533d;--muted:#c5cfb9;--header:#182016f7;--footer:#0c110a;--section:#1e271a;--raised:#35422c;--border-strong:#78865c;--button-ink:#202a10;--detail:#455738;--navbg:#2e3b25;--hero-glow:#4f6338}
+body{--cyan:var(--accent);background:var(--bg);color:var(--ink)} header{background:var(--header);border-bottom-color:var(--line)}
+.brand img{width:72px;height:60px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 8px #0007)}
+.hero-art>img{width:min(88%,370px);height:auto;transform:none;object-fit:contain}
+.hero{background:radial-gradient(ellipse at 82% 50%,var(--hero-glow) 0,var(--section) 43%,var(--bg) 82%)}
+.hero-caption span,.brand b,.text-link,.world-link,.eyebrow,.stats strong,.status-row span,.rate-table tbody td:nth-child(2){color:var(--accent)}
+.details,.val-details,.day-details{background:linear-gradient(125deg,var(--section),var(--bg))}
+.details p,.hero p,.guide-body p,.content-block p,.feature-list,.pack-bullets{color:var(--muted)}
+.join{background:linear-gradient(135deg,var(--panel2),var(--panel));border-color:var(--border-strong)}
+.btn{background:var(--accent);border-color:var(--accent);color:var(--button-ink);box-shadow:0 6px 20px #0003}
+.btn:hover,.btn:focus-visible{background:var(--accent-hover);color:var(--button-ink)}
+.btn-outline{background:var(--panel);color:var(--ink);border-color:var(--border-strong);box-shadow:none}
+.btn-outline:hover,.btn-outline:focus-visible{background:var(--raised);color:var(--ink)}
+.nav nav a[aria-current="page"]{color:var(--accent);background:var(--navbg);border-color:var(--border-strong)}
+.stats>div,.rate-grid>div,.map-list li,.market-input-grid label{background:var(--panel2);border-color:var(--line)}
+.rate-grid b,.rate-table tbody td:nth-child(3),.copy-row code,.command-code{color:var(--accent-hover)}
+.rate-table thead th,.guide-item[open] summary{background:var(--raised);color:var(--ink)}
+.copy-btn,.market-banner,.price-result{background:var(--raised);border-color:var(--border-strong);color:var(--ink)}
+.copy-btn:hover,.section-links a:hover{background:var(--detail)}
+.section-links a{border-color:var(--border-strong)}
+.community{background:var(--panel2);border-color:var(--border-strong)}
+.community-inner img{width:94px;height:74px;object-fit:contain}
+footer{background:var(--footer)} .game-strip{border-color:var(--line)}
+.market-main select,.market-main input[type=search],.market-main input[type=number],.price-panel input{background:var(--bg);color:var(--ink);border-color:var(--border-strong)}
+.market-input-grid label.useful{border-color:var(--border-strong);background:var(--raised)}
+/* Game cards pick up their own world palette, not the site-wide banner. */
+#news .mod-card{border-top:3px solid var(--game-color,var(--accent));background:linear-gradient(155deg,var(--game-panel,var(--panel)),var(--panel));display:flex;flex-direction:column;gap:8px}
+#news .mod-card:nth-child(1){--game-color:#6af5df;--game-panel:#122f32}
+#news .mod-card:nth-child(2){--game-color:#eacd91;--game-panel:#352b1e}
+#news .mod-card:nth-child(3){--game-color:#a9d8ff;--game-panel:#26394f}
+#news .mod-card:nth-child(4){--game-color:#c6d294;--game-panel:#2c3827}
+#news .mod-card h3,#news .mod-card .text-link{color:var(--game-color,var(--accent))}
+#news .mod-card .text-link{margin-top:auto;padding-top:6px}
+#news .mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){.brand img{width:58px;height:48px}.hero-art>img{width:min(84%,280px)}}
+@media(max-width:650px){.brand img{width:58px;height:47px}.hero-art>img{width:min(75%,240px)}.community-inner img{width:75px;height:56px}}
+@media(max-width:520px){#news .mod-grid{grid-template-columns:1fr}}
